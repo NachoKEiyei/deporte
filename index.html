@@ -1349,6 +1349,7 @@ e.innerHTML=T.map(t=>`<button class="${cur===t[0]?'on':''}" onclick="go(${t[0]?`
 */
 const POSES={
 "Sentadilla en pared":"ejercicios/calisthenics/sentadilla-en-pared.webp",
+"Sentadilla isométrica en pared":"ejercicios/calisthenics/sentadilla-en-pared.webp",
 "Postura del niño (Balasana)":"ejercicios/yoga/postura-del-nino.webp",
 "Swan":"ejercicios/pilates/swan.webp",
 "Cisne":"ejercicios/pilates/swan.webp",
@@ -1378,7 +1379,7 @@ const POSES={
 };
 const POSE_GROUPS={f:'fuerza',pi:'pilates',yo:'yoga',ca:'calisthenics',ru:'running'};
 function poseSlug(name){return String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function poseSheet(name,group){return POSES[name]||`ejercicios/${POSE_GROUPS[group]||'otros'}/${poseSlug(name)}.webp`}
+function poseSheet(name,group){const key=String(name||'').trim();if(POSES[key])return POSES[key];const aliases={'Sentadilla isométrica en pared':'sentadilla-en-pared','Sentadilla en pared':'sentadilla-en-pared','Postura del niño':'postura-del-nino','Los cien (Hundred)':'los-cien','Báscula pélvica':'bascula-pelvica','Respiración lateral de pilates':'respiracion-lateral','Shoulder bridge':'shoulder-bridge','Single leg stretch':'single-leg-stretch','Spine twist':'spine-twist','Roll up':'roll-up'};const slug=aliases[key]||poseSlug(key);return `ejercicios/${POSE_GROUPS[group]||'otros'}/${slug}.webp`}
 function poseSrc(name,frame){return poseSheet(name,rn&&rn.ds)}
 function rnElapsed(){const st=rn&&rn.S&&rn.S[rn.n];if(!st)return 0;if(!st.d)return Math.max(0,Math.floor((rn.paused?rn.elp:Date.now()-rn.el0)/1000));return Math.max(0,st.d-Math.ceil((rn.paused?rn.rem:rn.end-Date.now())/1000))}
 function rnPosePhase(){const st=rn&&rn.S&&rn.S[rn.n];if(!st)return{key:'setup',label:'Posición inicial',hint:'Colócate correctamente'};if(st.ty=='prep')return{key:'setup',label:'Posición inicial',hint:'Acomoda tu cuerpo y prepárate'};if(st.ty=='rest')return{key:'rest',label:'Descanso',hint:'Respira y recupera energía'};if(!st.d)return{key:'move',label:'Realiza el movimiento',hint:'Sigue la demostración y mantén una técnica controlada'};const elapsed=rnElapsed(),d=st.d,move=Math.min(4,Math.max(2,Math.round(d*.08))),ret=Math.min(4,Math.max(2,Math.round(d*.08)));if(elapsed<move)return{key:'move',label:'Movimiento',hint:'Desciende o inicia el movimiento con control'};if(elapsed>=Math.max(move,d-ret))return{key:'return',label:'Retorno controlado',hint:'Regresa suavemente a la posición inicial'};return{key:'hold',label:'Mantén la postura',hint:'Sostén la posición y continúa respirando'} }
