@@ -415,6 +415,47 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 }
 @media(prefers-reduced-motion:reduce){#run .rn-pose-window img,#run .rn-pose-window.is-hold img{animation:none;transition:none}}
 
+
+/* KERMAN PROTAGONISTA: mascota flotante en la esquina superior */
+#run .rn-kerman{
+  position:absolute;top:62px;right:clamp(10px,3vw,30px);z-index:6;
+  width:auto;max-width:190px;min-height:0;margin:0;padding:0;gap:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  background:transparent;border:0;box-shadow:none;border-radius:0;
+  pointer-events:none;overflow:visible;animation:rnKermanEnter .55s cubic-bezier(.2,.8,.2,1) both
+}
+#run .rn-kerman .rn-k-visual{width:clamp(104px,16vw,142px);height:clamp(104px,16vw,142px);
+  filter:drop-shadow(0 9px 9px #0008);animation:rnKermanFly 2.8s ease-in-out infinite}
+#run .rn-kerman .rn-k-visual img{object-fit:contain}
+#run .rn-kerman>div:last-child{max-width:178px;margin-top:-7px;padding:7px 11px;
+  border:1px solid #ffffff35;border-radius:16px;background:#302936eF;
+  box-shadow:0 7px 22px #0005;text-align:center;backdrop-filter:blur(8px)}
+#run .rn-kerman b{font-size:12px;color:#ffc2df}
+#run .rn-kerman span{max-width:100%;font-size:11px;line-height:1.25;color:#fff}
+@keyframes rnKermanFly{
+  0%,100%{transform:translate3d(0,0,0) rotate(-5deg)}
+  25%{transform:translate3d(-7px,-10px,0) rotate(2deg)}
+  55%{transform:translate3d(2px,-17px,0) rotate(6deg)}
+  78%{transform:translate3d(8px,-7px,0) rotate(-1deg)}
+}
+@keyframes rnKermanEnter{from{opacity:0;transform:translate(15px,-12px) scale(.75)}to{opacity:1;transform:translate(0,0) scale(1)}}
+#run .rn-stage{padding-top:42px}
+@media(max-width:600px){
+  #run .rn-kerman{top:60px;right:7px;max-width:145px}
+  #run .rn-kerman .rn-k-visual{width:108px;height:108px}
+  #run .rn-kerman>div:last-child{max-width:145px;padding:6px 8px}
+  #run .rn-kerman b{font-size:11px}
+  #run .rn-kerman span{font-size:10px;max-width:130px}
+  #run .rn-stage{padding-top:54px}
+}
+@media(max-height:650px){
+  #run .rn-kerman{top:55px}
+  #run .rn-kerman .rn-k-visual{width:86px;height:86px}
+  #run .rn-kerman>div:last-child{display:none}
+  #run .rn-stage{padding-top:24px}
+}
+@media(prefers-reduced-motion:reduce){#run .rn-kerman .rn-k-visual{animation:none}}
+
 </style></head><body><div id="app"></div><div id="sh" onclick="if(event.target==this)this.className=''"><div></div></div><script>
 const ICO={h:'<path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/>',pe:'<path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/>',ca:'<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6l-4 8M12 13l4 8M6 10h12"/>',pi:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',yo:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',ru:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',i:'<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>',e:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',r:'<path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>',p:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'};
 Object.assign(ICO,{bk:'<path d="m15 18-6-6 6-6"/>',bo:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',pl:'<path d="m7 4 13 8-13 8z"/>',ps:'<path d="M8 5v14M16 5v14"/>',sk:'<path d="m5 5 10 7-10 7zM19 5v14"/>'});
