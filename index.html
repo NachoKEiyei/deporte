@@ -334,14 +334,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #run .rn-top .ic svg{margin:0}
 #run .rn-bar{flex:none;height:4px;margin:0 2px 2px;background:#ffffff25}
 #run .rn-bar i{background:linear-gradient(90deg,var(--a),#b8a4ed)}
-#run .rn-kerman{flex:none;width:auto;max-width:min(100%,430px);margin:0 auto;padding:5px 11px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff20;box-shadow:none;color:#fff;gap:7px}
-#run .rn-kerman img,#run .rn-kerman .rn-k-emoji{width:34px;height:34px;font-size:27px}
-#run .rn-kerman .rn-k-visual{width:48px;height:48px}
+#run .rn-kerman{flex:none;width:auto;max-width:min(100%,470px);margin:5px auto 9px;padding:8px 15px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff20;box-shadow:none;color:#fff;gap:7px}
+#run .rn-kerman img,#run .rn-kerman .rn-k-emoji{width:66px;height:66px;font-size:42px}
+#run .rn-kerman .rn-k-visual{width:82px;height:82px}
 #run .rn-kerman .rn-k-visual img{width:100%;height:100%}
-#run .rn-kerman b{font-size:11px;margin:0;color:#ffd5e4}
-#run .rn-kerman span{font-size:11px;color:#ffffffd9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:68vw}
+#run .rn-kerman b{font-size:13px;margin:0 0 3px;color:#ffd5e4}
+#run .rn-kerman span{font-size:12px;color:#ffffffd9;white-space:normal;overflow:visible;text-overflow:clip;max-width:68vw;line-height:1.35}
 #run .rn-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:2px 0;overflow:hidden}
-#run .rn-pose-window{position:relative;height:min(68dvh,760px);max-height:100%;width:auto;max-width:92vw;aspect-ratio:0.443;overflow:hidden;border-radius:17px;background:#f7f3e9;box-shadow:0 18px 55px #0008;border:1px solid #ffffff35;isolation:isolate}
+#run .rn-pose-window{position:relative;touch-action:pan-y;cursor:grab;height:min(68dvh,760px);max-height:100%;width:auto;max-width:92vw;aspect-ratio:0.443;overflow:hidden;border-radius:17px;background:#f7f3e9;box-shadow:0 18px 55px #0008;border:1px solid #ffffff35;isolation:isolate}
 #run .rn-pose-window img{position:absolute;inset:0 auto 0 0;display:block;width:400%;height:100%;max-width:none;object-fit:fill;transform:translateX(var(--pose-shift,0%));transform-origin:left center;transition:transform .55s cubic-bezier(.2,.75,.25,1);will-change:transform}
 #run .rn-pose-window.is-hold img{animation:rnPosePulse 3.2s ease-in-out infinite;transform:translateX(var(--pose-shift,0%)) scale(1.008);transform-origin:var(--pose-origin,50% 50%)}
 @keyframes rnPosePulse{0%,100%{filter:drop-shadow(0 0 0 #e58aa500)}50%{filter:drop-shadow(0 0 13px #e58aa555)}}
@@ -365,7 +365,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #run .rn-ask .card{background:#292331;color:#fff;border-color:#ffffff25}
 #run .rn-ask .m{color:#ffffffb5}
 #run .rn-title-hidden{display:none!important}
-@media(max-height:650px){#run .rn-kerman{display:none}#run .rn-pose-window{height:min(61dvh,520px)}#run .rn-in{gap:4px}#run .rn-c{gap:14px}#run .rn-b{padding:6px 0}}
+@media(max-height:650px){#run .rn-kerman{padding:3px 9px;margin:2px auto 4px}#run .rn-kerman .rn-k-visual{width:56px;height:56px}#run .rn-kerman .rn-k-visual img{width:100%;height:100%}#run .rn-pose-window{height:min(61dvh,520px)}#run .rn-in{gap:4px}#run .rn-c{gap:14px}#run .rn-b{padding:6px 0}}
 /* La distribución horizontal solo se activa durante el ejercicio, nunca en la configuración. */
 #run .rn-mode-config{max-width:560px;margin:0 auto;justify-content:flex-start;gap:10px;padding:4px 0 8px}
 #run .rn-mode-config h1{font-size:clamp(25px,4vw,34px);color:#fff}
@@ -377,10 +377,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #run .rn-mode-config .rn-v{color:#28232d!important}
 #run .rn-mode-config .btn{max-width:560px;width:100%;align-self:center}
 #run .rn-mode-done{max-width:560px;margin:0 auto}
+#run .rn-frame-count{position:absolute;right:10px;bottom:10px;padding:5px 9px;border-radius:99px;background:#17141dcc;color:#fff;font-size:10px;pointer-events:none}
+#run .rn-info-trigger{flex:none;align-self:center;border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:12px;margin:0 auto}
+#run .rn-info-sheet{position:fixed;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:center;background:#08070bc9;backdrop-filter:blur(8px);padding:12px}
+#run .rn-info-card{width:min(100%,620px);max-height:min(78dvh,680px);overflow:auto;background:#fff;color:#292331;border-radius:24px 24px 18px 18px;padding:18px 18px 24px;box-shadow:0 18px 60px #0007}
+#run .rn-info-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;background:#fff;padding:3px 0 12px;z-index:1}
+#run .rn-info-card h3{margin:14px 0 7px;font-size:14px;color:#a94f83}
+#run .rn-info-card ul{margin:0;padding-left:20px}
+#run .rn-info-card li{margin:7px 0;line-height:1.45;font-size:13px}
+#run .rn-info-close{border:1px solid #e7dce5;background:#faf6fa;border-radius:99px;padding:7px 12px;color:#453747}
 @media(max-width:600px){
  #run{padding-left:12px;padding-right:12px}
  #run .rn-in{gap:6px}
- #run .rn-kerman{max-width:100%;padding:4px 9px}
+ #run .rn-kerman{max-width:100%;padding:5px 9px;border-radius:19px}
+ #run .rn-kerman .rn-k-visual{width:66px;height:66px}
  #run .rn-kerman span{max-width:58vw}
  #run .rn-stage{min-height:0;padding:0}
  #run .rn-pose-window{height:min(53dvh,560px);max-width:94vw;border-radius:13px}
@@ -1286,7 +1296,7 @@ function rnOpen(ds,i,today){const L=sesL(ds,i);if(!L.length)return;rn={ds,i,L,ph
 function rnSet(k,d,mn,mx){const ds=rn.ds,c=rnCfg(ds),cur={prep:c.prep,rest:c.rest,work:c.work,sets:c.sets||plan().sr}[k],nv=Math.max(mn,Math.min(mx,cur+d));RS[(k=='rest'||k=='work')?k+'_'+ds:k]=nv;svR2();rn.cfg=rnCfg(ds);rnDraw()}
 function rnGo(){const c=rnCfg(rn.ds);rn.cfg=c;try{const r=document.getElementById('run');if(r&&r.requestFullscreen&&!document.fullscreenElement)r.requestFullscreen().catch(()=>{})}catch(e){}rn.S=rnSteps(rn.L,rn.ds,c);rn.t0=Date.now();rn.pz=0;rn.ph='run';rnAudio();try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{if(rn)rn.wl=w;else w.release()}).catch(()=>{})}catch(e){}
 rn.iv=setInterval(rnTick,200);rnStep(0)}
-function rnStep(n){if(n<0)n=0;if(n>=rn.S.length)return rnFinish();rn.n=n;const st=rn.S[n];rn.paused=false;rn.ask=0;rn.shown=undefined;rn.el0=Date.now();if(st.d)rn.end=Date.now()+st.d*1000;
+function rnStep(n){if(n<0)n=0;if(n>=rn.S.length)return rnFinish();rn.n=n;const st=rn.S[n];rn.paused=false;rn.ask=0;rn.infoOpen=false;rn.manualFrame=null;rn.lastPosePhase=null;rn.shown=undefined;rn.el0=Date.now();if(st.d)rn.end=Date.now()+st.d*1000;
 if(st.ty=='work')rnBeep(990,.3,.2);else if(st.ty=='rest')rnBeep(520,.22);rn.lg=(st.ty=='work'&&!st.d&&rn.ds=='f')?lgDef(rn.L[st.k][0]):null;rnDraw();rnTick()}
 function rnTick(){if(!rn||rn.ph!='run')return;const st=rn.S[rn.n];let x;
 if(st.d){const ms=rn.paused?rn.rem:rn.end-Date.now();x=Math.max(0,Math.ceil(ms/1000))}else{const ms=rn.paused?rn.elp:Date.now()-rn.el0;x=Math.floor(ms/1000)}
@@ -1324,7 +1334,7 @@ const mus=ph!='rest'&&ex?`<div class="mus" style="justify-content:center">${ex.e
 const isRep=ph=='work'&&!st.d,canSkip=!isRep,lgc=rn.lg?lgCard(e[0]):'';
 const phaseText=ph=='prep'?'Adopta la postura inicial':ph=='rest'?'Recupera y respira':phase.label;
 const phaseHint=ph=='prep'?'Acomódate antes de comenzar':ph=='rest'?'El siguiente ejercicio comenzará después del descanso':phase.hint;
-const poseHtml=pose&&ph!='rest'?`<div class="rn-stage"><div class="rn-pose-window ${phase.key=='hold'&&!rn.paused?'is-hold':''}" id="rn-pose-window" style="--pose-shift:-${(frame-1)*25}%"><img id="rn-pose-frame" src="${pose}" onerror="this.remove();this.parentElement.classList.add('no-pose')" alt="${esc(e[0])} · ${phaseText}" draggable="false"></div></div>`:`<div class="rn-stage"><div class="rn-pose-window no-pose"></div></div>`;
+const poseHtml=pose&&ph!='rest'?`<div class="rn-stage"><div class="rn-pose-window ${phase.key=='hold'&&!rn.paused?'is-hold':''}" id="rn-pose-window" style="--pose-shift:-${(frame-1)*25}%" onpointerdown="rnPoseDown(event)" onpointerup="rnPoseUp(event)" onpointercancel="rnSwipeX=null"><img id="rn-pose-frame" src="${pose}" onerror="this.remove();this.parentElement.classList.add('no-pose')" alt="${esc(e[0])} · ${phaseText}" draggable="false"><span class="rn-frame-count" id="rn-frame-count">Paso ${frame} de 4</span></div></div>`:`<div class="rn-stage"><div class="rn-pose-window no-pose"></div></div>`;
 return `<div class="rn-top"><button class="ic" aria-label="Salir" onclick="rnAsk()">${ic('x')}</button><span class="m"><b>${esc(e[0])}</b> · Ejercicio ${st.k+1} de ${N}</span><button class="ic" aria-label="Sonido" onclick="rnSnd()" style="${rn.cfg.snd?'':'opacity:.45'}">${rn.cfg.snd?'🔔':'🔕'}</button></div>
 <div class="rn-bar"><i style="width:${Math.round(rn.n/rn.S.length*100)}%"></i></div>
 ${rnKermanV()}
@@ -1334,6 +1344,8 @@ ${isRep?'<p style="text-align:center;color:#ffffffa8;font-size:11px;margin:0">ti
 ${isRep?`<button class="btn big" style="flex:none;max-width:420px;margin:0 auto" onclick="rnDone()">Serie hecha ✓</button>`:''}
 <div class="rn-c"><button class="rn-b" onclick="rnExPrev()" aria-label="Ejercicio anterior"><span style="display:inline-block;transform:scaleX(-1)">${ic('sk')}</span><small>Anterior</small></button><button class="rn-b big" onclick="rnTog()" aria-label="${rn.paused?'Seguir':'Pausar'}">${ic(rn.paused?'pl':'ps')}<small>${rn.paused?'Seguir':'Pausa'}</small></button><button class="rn-b" onclick="rnExNext()" aria-label="Ejercicio siguiente">${ic('sk')}<small>Siguiente</small></button></div>
 <div class="rn-extra">${canSkip?`<button class="ch" onclick="rnNext()">${ph=='rest'?'Saltar descanso':ph=='prep'?'Empezar ya':'Saltar'}</button><button class="ch" onclick="rnAdd(10)">+10 s</button>`:''}</div>
+<button class="rn-info-trigger" onclick="rnInfoToggle()">ⓘ Ver más · Técnica del ejercicio</button>
+${rn.infoOpen?`<div class="rn-info-sheet" onclick="if(event.target===this)rnInfoToggle()"><section class="rn-info-card"><div class="rn-info-head"><div><b>Técnica del ejercicio</b><div style="font-size:12px;color:#817787">${esc(e[0])}</div></div><button class="rn-info-close" onclick="rnInfoToggle()">Cerrar ✕</button></div><h3>Cómo hacerlo</h3><ul>${(I.tec||G.tec||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Errores frecuentes</h3><ul>${(I.err||G.err||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${I.dat||G.dat?`<h3>Consejos</h3><p style="font-size:13px;line-height:1.5">${esc(I.dat||G.dat)}</p>`:''}</section></div>`:''}
 ${rn.ask?`<div class="rn-ask"><div class="card"><b>¿Salir de la rutina?</b><p class="m">Se perderá el avance de esta sesión.</p><button class="btn big" onclick="rnStay()">Seguir entrenando</button><button class="btn o big" style="margin-top:8px" onclick="rnClose()">Salir</button></div></div>`:''}`}
 
 function rnDoneV(){const m=Math.max(1,Math.round(rn.tot/60000));return `<div style="flex:1"></div><div style="text-align:center"><div style="font-size:64px">🎉</div><h1 style="margin:8px 0">¡Rutina completa!</h1><p class="sub">${rn.L.length} ejercicio${rn.L.length>1?'s':''} · ${m} min${rn.nsets?' · '+rn.nsets+' serie'+(rn.nsets>1?'s':'')+' registrada'+(rn.nsets>1?'s':''):''}</p><p class="m" style="margin-top:6px">Quedó marcado en tu calendario ✓</p></div><div style="flex:1"></div><button class="btn big" onclick="rnClose()">Cerrar</button>`}
@@ -1383,8 +1395,13 @@ function poseSheet(name,group){const key=String(name||'').trim();if(POSES[key])r
 function poseSrc(name,frame){return poseSheet(name,rn&&rn.ds)}
 function rnElapsed(){const st=rn&&rn.S&&rn.S[rn.n];if(!st)return 0;if(!st.d)return Math.max(0,Math.floor((rn.paused?rn.elp:Date.now()-rn.el0)/1000));return Math.max(0,st.d-Math.ceil((rn.paused?rn.rem:rn.end-Date.now())/1000))}
 function rnPosePhase(){const st=rn&&rn.S&&rn.S[rn.n];if(!st)return{key:'setup',label:'Posición inicial',hint:'Colócate correctamente'};if(st.ty=='prep')return{key:'setup',label:'Posición inicial',hint:'Acomoda tu cuerpo y prepárate'};if(st.ty=='rest')return{key:'rest',label:'Descanso',hint:'Respira y recupera energía'};if(!st.d)return{key:'move',label:'Realiza el movimiento',hint:'Sigue la demostración y mantén una técnica controlada'};const elapsed=rnElapsed(),d=st.d,move=Math.min(4,Math.max(2,Math.round(d*.08))),ret=Math.min(4,Math.max(2,Math.round(d*.08)));if(elapsed<move)return{key:'move',label:'Movimiento',hint:'Desciende o inicia el movimiento con control'};if(elapsed>=Math.max(move,d-ret))return{key:'return',label:'Retorno controlado',hint:'Regresa suavemente a la posición inicial'};return{key:'hold',label:'Mantén la postura',hint:'Sostén la posición y continúa respirando'} }
-function rnPoseFrame(){const st=rn&&rn.S&&rn.S[rn.n];if(!st||st.ty=='prep')return 1;if(st.ty=='rest')return 1;if(!st.d)return 2;const p=rnPosePhase();return p.key=='setup'?1:p.key=='move'?2:p.key=='hold'?3:4}
-function rnUpdatePose(){const st=rn&&rn.S&&rn.S[rn.n];if(!st)return;const frame=rnPoseFrame(),win=document.getElementById('rn-pose-window');if(win){win.style.setProperty('--pose-shift',`-${(frame-1)*25}%`);win.classList.toggle('is-hold',rnPosePhase().key=='hold'&&!rn.paused)}const im=document.getElementById('rn-pose-frame');if(im)im.alt=`${rn.L[st.k][0]} · paso ${frame} de 4`}
+function rnPoseFrame(){const st=rn&&rn.S&&rn.S[rn.n];if(rn&&rn.manualFrame)return rn.manualFrame;if(!st||st.ty=='prep')return 1;if(st.ty=='rest')return 1;if(!st.d)return 2;const p=rnPosePhase();return p.key=='setup'?1:p.key=='move'?2:p.key=='hold'?3:4}
+let rnSwipeX=null;
+function rnPoseDown(ev){if(!ev||ev.button!==undefined&&ev.button!==0)return;rnSwipeX=ev.clientX}
+function rnPoseUp(ev){if(rnSwipeX===null||!ev)return;const dx=ev.clientX-rnSwipeX;rnSwipeX=null;if(Math.abs(dx)<28)return;const cur=rnPoseFrame();rn.manualFrame=Math.max(1,Math.min(4,cur+(dx<0?1:-1)));rnUpdatePose();const tag=document.getElementById('rn-frame-count');if(tag)tag.textContent='Paso '+rn.manualFrame+' de 4'}
+function rnInfoToggle(){if(!rn)return;rn.infoOpen=!rn.infoOpen;rnDraw()}
+
+function rnUpdatePose(){const st=rn&&rn.S&&rn.S[rn.n];if(!st)return;const phaseKey=rnPosePhase().key;if(rn.lastPosePhase!==null&&rn.lastPosePhase!==phaseKey)rn.manualFrame=null;rn.lastPosePhase=phaseKey;const frame=rnPoseFrame(),win=document.getElementById('rn-pose-window');if(win){win.style.setProperty('--pose-shift',`-${(frame-1)*25}%`);win.classList.toggle('is-hold',rnPosePhase().key=='hold'&&!rn.paused)}const im=document.getElementById('rn-pose-frame');if(im)im.alt=`${rn.L[st.k][0]} · paso ${frame} de 4`;const tag=document.getElementById('rn-frame-count');if(tag)tag.textContent=`Paso ${frame} de 4`}
 const ANIM={
 };
 /* ===== INFO ESPECÍFICA: tec = técnica, err = errores comunes, dat = datos extra. Lo que no definas usa texto general. ===== */
